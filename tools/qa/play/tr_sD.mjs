@@ -50,14 +50,24 @@ export default async (ctx) => {
         else { if (Math.hypot(spot.x - p.x, spot.z - p.z) > 0.8) { Cam.yaw = Math.atan2(spot.x - p.x, spot.z - p.z); CB.steer(spot); } else { S.x = 0; S.z = 0; } await CB.sl(30); }
       }
       CB.stop(); return __hits.slice(n0); })()`);
-    const shoot = dame.ev(`(async () => { const S = Input.sim, t0 = performance.now(), n0 = __hits.length;
+    const shoot = dame.ev(`(async () => { const S = Input.sim, t0 = performance.now(), n0 = __hits.length; window.__st = { f: 0, best: 0, on: 0, rl: 0, dead: 0, idle: 0, ads: 0, kit: Story.role + '/' + (Player.weapon && Player.weapon.kind) };
       while (performance.now() - t0 < 40000 && !__hits.slice(n0).some((h) => h[1] === 'sdVerre')) {
         const p = Player.body.p; let best = null, bd = 30;
         for (const e of Enemies.list.values()) { if (e.type !== 'sdVerre' || e.dead) continue; const d = e.pos.distanceTo(p); if (d < bd) { bd = d; best = e; } }
-        const c = CourS.P(CourS.B.c[0], 0, CourS.B.c[1]);
-        if (best && Math.hypot(best.pos.x - c.x, best.pos.z - c.z) > 3.2 && Combat.reloadT <= 0) { CB.aim(best.pos); S.held.add('attack'); }
+        // closed-loop aim (like a mouse) a little ahead of the spade; fire only when the
+        // camera's ray meets a glass spade first (an iron one in the way would eat the shot)
+        let on = false;
+        if (best && Combat.reloadT <= 0) {
+          const lead = best.v ? best.pos.clone().addScaledVector(best.v, 0.05) : best.pos;
+          CB.aimFine(lead, 0.8);
+          const f = V3(0, 0, -1).applyQuaternion(R.camera.quaternion);
+          const r = Enemies.raycast(R.camera.position, f, 80);
+          on = !!(r && r.e.type === 'sdVerre');
+        }
+        __st.f++; if (best) __st.best++; if (on) __st.on++; if (Combat.reloadT > 0) __st.rl++; if (Combat.down) __st.dead++; if (!Story.S.x.live) __st.idle++;
+        if (on) S.held.add('attack');
         else { S.held.delete('attack'); if (!best && Combat.mag < 12 && Combat.reloadT <= 0) await CB.tap('reload', 60); }
-        await CB.sl(30);
+        await CB.sl(16);
       }
       S.held.delete('attack'); return __hits.slice(n0); })()`);
     const [vh, dh] = await Promise.all([guard, shoot]);
@@ -71,7 +81,7 @@ export default async (ctx) => {
     if (v1 == null) return fail(`the sword's hits ${JSON.stringify(vh)}: no spade gone on both screens`);
     covered.push(`${who(valet)} as valet: the sword turns iron spade ${v1}, gone on both screens`);
     const d1 = await gone(dh, 'sdVerre');
-    if (d1 == null) return fail(`the rifle's hits ${JSON.stringify(dh.slice(0, 6))}: no glass spade gone on both screens`);
+    if (d1 == null) return fail(`the rifle's hits ${JSON.stringify(dh.slice(0, 6))}: no glass spade gone on both screens; stats ${await dame.ev('JSON.stringify(window.__st)')} mag ${await dame.ev('Combat.mag')}`);
     covered.push(`${who(dame)} as dame: the rifle breaks glass spade ${d1}, gone on both screens`);
   } finally {
     await release(A, B);
