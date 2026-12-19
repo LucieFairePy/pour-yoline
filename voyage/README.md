@@ -4,7 +4,7 @@
 
 **Une déclaration en forme de voyage dans l'espace.**
 
-[▶ Voir la démo](https://luciefairepy.github.io/pour-yoline/voyage/) · [← Toutes les destinations](../README.md)
+<a href="https://luciefairepy.github.io/pour-yoline/voyage/" target="_blank" rel="noopener">▶ Voir la démo</a> · <a href="../README.md" target="_blank" rel="noopener">← Toutes les destinations</a>
 
 </div>
 
@@ -37,7 +37,7 @@ Sur mobile, le gyroscope sert à regarder autour de soi. Sans WebGL, le texte re
 
 ## Personnaliser
 
-Tous les textes affichés sont dans [`js/config.js`](js/config.js) :
+Tous les textes affichés sont dans <a href="js/config.js" target="_blank" rel="noopener"><code>js/config.js</code></a> :
 
 ```js
 const CONFIG = {
@@ -89,4 +89,4 @@ Pour ajouter un chapitre, il faut :
 
 ## Licence
 
-[MIT](../LICENSE)
+<a href="../LICENSE" target="_blank" rel="noopener">MIT</a>

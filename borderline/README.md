@@ -4,7 +4,7 @@
 
 **Un jeu à deux. On ne gagne jamais seul.**
 
-[▶ Jouer](https://luciefairepy.github.io/pour-yoline/borderline/) · [← Toutes les destinations](../README.md)
+<a href="https://luciefairepy.github.io/pour-yoline/borderline/" target="_blank" rel="noopener">▶ Jouer</a> · <a href="../README.md" target="_blank" rel="noopener">← Toutes les destinations</a>
 
 </div>
 
@@ -101,7 +101,7 @@ L'hôte fait autorité sur l'état de la partie, chaque joueur simule son propre
 
 ## Icônes
 
-Pas d'emoji dans l'interface. Les icônes viennent de [Lucide](https://lucide.dev) (licence ISC),
+Pas d'emoji dans l'interface. Les icônes viennent de <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (licence ISC),
 embarquées en données de tracé dans `js/core/icons.js` pour fonctionner hors ligne et en `file://`.
 Les symboles de cartes (♥ ♠ ♦ ♣, couronne, Joker) restent du texte dans `config.js` et sont
 convertis en SVG à l'affichage : `Icons.set(el, texte)` / `Icons.rich(texte)` pour le DOM,

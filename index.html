@@ -1,45 +1,83 @@
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14060f">
-<meta name="description" content="Toutes les destinations, rien que pour toi.">
-<meta property="og:title" content="Pour Yoline">
-<meta property="og:description" content="Choisis ta destination.">
-<meta property="og:image" content="launcher/img/og.jpg">
-<title>Pour Yoline</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314060f'/%3E%3Cpath fill='%23d8324f' d='M50 82C24 63 12 49 12 34C12 22 21 14 32 14C40 14 46 19 50 26C54 19 60 14 68 14C79 14 88 22 88 34C88 49 76 63 50 82Z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="launcher/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14060f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Toutes les destinations, rien que pour toi." />
+    <meta property="og:title" content="Pour Yoline" />
+    <meta property="og:description" content="Choisis ta destination." />
+    <meta property="og:image" content="launcher/img/og.jpg" />
+    <title>Pour Yoline</title>
+    <base target="_blank" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314060f'/%3E%3Cpath fill='%23d8324f' d='M50 82C24 63 12 49 12 34C12 22 21 14 32 14C40 14 46 19 50 26C54 19 60 14 68 14C79 14 88 22 88 34C88 49 76 63 50 82Z'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="launcher/style.css" />
+    <script src="launcher/sites.js" defer></script>
+    <script src="launcher/cards.js" defer></script>
+    <script src="launcher/sky.js" defer></script>
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
 
-<canvas id="sky" aria-hidden="true"></canvas>
+    <header class="bar top">
+      <span class="mono">Y<b>.</b></span>
+      <span class="label">Mission confidentielle</span>
+    </header>
 
-<header class="top">
-  <span class="mono">Y<b>.</b></span>
-  <span class="label">Mission confidentielle</span>
-</header>
+    <main class="wrap">
+      <hgroup class="head">
+        <p class="label eyebrow">Choisis ta destination</p>
+        <h1 class="title">Pour <em>Yoline</em></h1>
+      </hgroup>
+      <ul class="grid" id="grid" role="list"></ul>
+    </main>
 
-<main class="wrap">
-  <div class="head">
-    <p class="label eyebrow">Choisis ta destination</p>
-    <h1 class="title">Pour <em>Yoline</em></h1>
-  </div>
-  <ul class="grid" id="grid"></ul>
-</main>
+    <footer class="bar bottom">
+      <span class="label" id="count"></span>
+      <span class="label hint">Avec le son, c’est mieux</span>
+    </footer>
 
-<footer class="bottom">
-  <span class="label" id="count"></span>
-  <span class="label">Avec le son, c’est mieux</span>
-</footer>
+    <template id="card">
+      <li class="cell">
+        <a class="card" target="_blank" rel="noopener">
+          <span class="media"><img alt="" decoding="async" /></span>
+          <span class="shade"></span>
+          <span class="meta">
+            <span class="row"><span class="num"></span><span class="tag"></span></span>
+            <span class="name"></span>
+            <span class="sub"></span>
+            <span class="go">
+              Embarquer
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </span>
+          </span>
+        </a>
+      </li>
+    </template>
 
-<div id="veil" aria-hidden="true"></div>
-
-<script src="launcher/sites.js"></script>
-<script src="launcher/main.js"></script>
-</body>
+    <template id="soon">
+      <li class="cell wide">
+        <div class="card soon" aria-label="Prochaine destination, bientôt">
+          <span class="orbit"><i></i></span>
+          <span class="meta">
+            <span class="row"><span class="num"></span><span class="tag">Bientôt</span></span>
+            <span class="name">Prochaine destination</span>
+            <span class="sub">Encore en construction, quelque part dans l’espace</span>
+          </span>
+        </div>
+      </li>
+    </template>
+  </body>
 </html>
